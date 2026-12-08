@@ -14,6 +14,27 @@ Small, testable implementations of numerical methods, with figures that show whe
 | Python | Barycentric interpolation | Uniform and Chebyshev nodes without a Vandermonde solve |
 | Python | Truncated SVD and PCA | Rank versus reconstruction error; centered scores and explained variance |
 
+## Usage examples
+
+**Python:** After installing the package as shown below, fit a straight line
+to three points using QR least squares:
+
+```python
+from numlab.least_squares import qr_fit
+
+coefficients = qr_fit([[1, 0], [1, 1], [1, 2]], [1, 3, 5])
+print(coefficients)  # [1. 2.] — intercept and slope
+```
+
+**MATLAB / GNU Octave:** From the repository root, approximate the positive
+square root of 2 by bisection:
+
+```matlab
+addpath('matlab');
+x = numlab.root(@(t) t.^2 - 2, [1, 2], 'bisect');
+fprintf('%.8f\n', x);  % 1.41421356
+```
+
 ## Run locally
 
 From the repository root, use Python 3.10+ and GNU Octave 6.4+ (or MATLAB for the solver tests):
